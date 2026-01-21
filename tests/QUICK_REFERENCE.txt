@@ -1,0 +1,91 @@
+/*
+ * MUNIT QUICK REFERENCE
+ * Include this comment block in your test files for quick reference
+ */
+
+/*
+ * BASIC TEMPLATE:
+ *
+ * #include "munit.h"
+ * 
+ * static MunitResult test_name(const MunitParameter params[], void* data) {
+ *     (void) params; (void) data;
+ *     
+ *     // Test code here
+ *     munit_assert_int(value, ==, expected);
+ *     
+ *     return MUNIT_OK;
+ * }
+ * 
+ * static MunitTest tests[] = {
+ *     {"/test_name", test_name, NULL, NULL, MUNIT_TEST_OPTION_NONE, NULL},
+ *     {NULL, NULL, NULL, NULL, MUNIT_TEST_OPTION_NONE, NULL}
+ * };
+ * 
+ * static const MunitSuite suite = {
+ *     "/suite", tests, NULL, 1, MUNIT_SUITE_OPTION_NONE
+ * };
+ * 
+ * int main(int argc, char* argv[]) {
+ *     return munit_suite_main(&suite, NULL, argc, argv);
+ * }
+ */
+
+/*
+ * COMMON ASSERTIONS:
+ *
+ * munit_assert(expr)                          - Assert expression is true
+ * munit_assert_true(expr)                     - Assert expr evaluates to true
+ * munit_assert_false(expr)                    - Assert expr evaluates to false
+ * 
+ * munit_assert_int(a, op, b)                  - Compare integers (op: ==, !=, <, >, <=, >=)
+ * munit_assert_uint(a, op, b)                 - Compare unsigned integers
+ * munit_assert_short(a, op, b)                - Compare shorts
+ * munit_assert_long(a, op, b)                 - Compare longs
+ * munit_assert_size(a, op, b)                 - Compare size_t values
+ * 
+ * munit_assert_float(a, op, b)                - Compare floats
+ * munit_assert_double(a, op, b)               - Compare doubles
+ * munit_assert_double_equal(a, b, precision)  - Compare doubles with precision
+ * 
+ * munit_assert_string_equal(a, b)             - Assert strings are equal
+ * munit_assert_string_not_equal(a, b)         - Assert strings are not equal
+ * 
+ * munit_assert_memory_equal(size, a, b)       - Compare memory blocks
+ * munit_assert_memory_not_equal(size, a, b)   - Compare memory blocks (not equal)
+ * 
+ * munit_assert_ptr(a, op, b)                  - Compare pointers
+ * munit_assert_ptr_equal(a, b)                - Assert pointers are equal
+ * munit_assert_ptr_not_equal(a, b)            - Assert pointers are not equal
+ * munit_assert_null(ptr)                      - Assert pointer is NULL
+ * munit_assert_not_null(ptr)                  - Assert pointer is not NULL
+ */
+
+/*
+ * RETURN VALUES:
+ *
+ * MUNIT_OK        - Test passed
+ * MUNIT_FAIL      - Test failed
+ * MUNIT_SKIP      - Test skipped (e.g., feature not available)
+ * MUNIT_ERROR     - Test error (e.g., setup failed, not a test failure)
+ */
+
+/*
+ * COMPILATION:
+ *
+ * gcc -std=c99 -o my_test tests/my_test.c tests/munit.c -I tests
+ * 
+ * # With your source files:
+ * gcc -std=c99 -o my_test tests/my_test.c tests/munit.c my_source.c -I tests
+ */
+
+/*
+ * RUNNING TESTS:
+ *
+ * ./my_test                           - Run all tests
+ * ./my_test --help                    - Show help
+ * ./my_test --list                    - List all tests
+ * ./my_test --seed 12345              - Run with specific seed
+ * ./my_test "/suite/specific_test"    - Run specific test
+ * ./my_test --show-stderr             - Show stderr output
+ */
